@@ -110,97 +110,72 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
     setError(null)
 
     try {
-      let supabase: ReturnType<typeof createClient>
-      try {
-        supabase = createClient()
-      } catch (initError) {
-        setError("Unable to connect to the server. Please check your internet connection and try again.")
+      const response = await fetch("/api/auth", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
+        },
+        body: JSON.stringify({
+          action: type === "login" ? "login" : "register",
+          email: formData.email,
+          password: formData.password,
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          phone: formData.phone,
+          userType: formData.userType,
+        }),
+      })
+      const result = await response.json()
+
+      if (!response.ok) {
+        const errorMessage = typeof result.error === "string" ? result.error : "Authentication is temporarily unavailable."
+        setError(errorMessage)
+        toast({
+          title: type === "login" ? "Login failed" : "Registration failed",
+          description: errorMessage,
+          variant: "destructive",
+        })
         return
       }
 
+      if (result.session?.access_token && result.session?.refresh_token) {
+        const { error: sessionError } = await createClient().auth.setSession({
+          access_token: result.session.access_token,
+          refresh_token: result.session.refresh_token,
+        })
+        if (sessionError) throw sessionError
+      }
+
       if (type === "login") {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: formData.email,
-          password: formData.password,
-        })
-
-        if (error) {
-          setError(getErrorMessage(error))
-          toast({
-            title: "Login failed",
-            description: getErrorMessage(error),
-            variant: "destructive",
-          })
-          return
-        }
-
-        if (data.user) {
-          toast({
-            title: "Login successful!",
-            description: "Welcome back to VanGo Delivery",
-          })
-          onSuccess()
-          onClose()
-        }
-      } else {
-        if (formData.password.length < 8) {
-          setError("Password must be at least 8 characters long for better security.")
-          return
-        }
-
-        const { data, error } = await supabase.auth.signUp({
-          email: formData.email,
-          password: formData.password,
-          options: {
-            emailRedirectTo: window.location.origin,
-            data: {
-              first_name: formData.firstName,
-              last_name: formData.lastName,
-              phone: formData.phone,
-              user_type: formData.userType,
-            },
-          },
-        })
-
-        if (error) {
-          setError(getErrorMessage(error))
-          toast({
-            title: "Registration failed",
-            description: getErrorMessage(error),
-            variant: "destructive",
-          })
-          return
-        }
-
+        toast({ title: "Login successful!", description: "Welcome back to TruGoVan." })
+        onSuccess()
+        onClose()
+      } else if (result.requiresEmailConfirmation) {
         toast({
           title: "Registration successful!",
           description: "Please check your email to verify your account before logging in.",
           duration: 6000,
         })
-
         if (onSwitchToLogin) {
-          setTimeout(() => {
-            onClose()
-            onSwitchToLogin()
-          }, 2000)
+          onClose()
+          onSwitchToLogin()
         } else {
           onClose()
         }
+      } else {
+        toast({ title: "Account created", description: "Welcome to TruGoVan." })
+        onSuccess()
+        onClose()
       }
     } catch (error) {
-      console.error("[v0] Auth error:", error)
-      let errorMessage: string
-      if (error instanceof TypeError && error.message === "Failed to fetch") {
-        errorMessage = "Network error: Unable to reach the server. Please check your internet connection and try again."
-      } else {
-        errorMessage = getErrorMessage(error)
-      }
+      console.error("[v0] Auth request failed:", error)
+      const errorMessage =
+        error instanceof TypeError && error.message === "Failed to fetch"
+          ? "We couldn't reach the sign-in service. Check your connection and try again."
+          : getErrorMessage(error)
       setError(errorMessage)
-      toast({
-        title: "Error",
-        description: errorMessage,
-        variant: "destructive",
-      })
+      toast({ title: "Authentication error", description: errorMessage, variant: "destructive" })
     } finally {
       setIsLoading(false)
     }
@@ -209,7 +184,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
   if (showWhatsAppRegistration) {
     return (
       <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-md bg-slate-800 border-slate-700">
+        <DialogContent className="sm:max-w-md border border-white/70 bg-white/90 text-[#062f55] shadow-2xl shadow-[#062f55]/20 backdrop-blur-2xl">
           <WhatsAppOTPRegistration
             onSuccess={() => {
               onSuccess()
@@ -225,13 +200,13 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
   if (showForgotPassword) {
     return (
       <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-md bg-slate-800 border-slate-700">
+        <DialogContent className="sm:max-w-md border border-white/70 bg-white/90 text-[#062f55] shadow-2xl shadow-[#062f55]/20 backdrop-blur-2xl">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-center text-white">Reset Password</DialogTitle>
+            <DialogTitle className="text-2xl font-bold text-center text-[#062f55]">Reset Password</DialogTitle>
           </DialogHeader>
 
           <form onSubmit={handleForgotPassword} className="space-y-4">
-            <p className="text-sm text-gray-300">
+            <p className="text-sm text-[#425a70]">
               Enter your email address and we'll send you a link to reset your password.
             </p>
 
@@ -243,7 +218,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
             )}
 
             <div>
-              <Label htmlFor="reset-email" className="text-white">
+              <Label htmlFor="reset-email" className="text-[#062f55]">
                 Email
               </Label>
               <Input
@@ -251,7 +226,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                 type="email"
                 value={resetEmail}
                 onChange={(e) => setResetEmail(e.target.value)}
-                className="bg-slate-700 border-slate-600 text-white"
+                className="bg-white/80 border-[#d3deea] text-[#062f55]"
                 placeholder="your.email@example.com"
                 required
                 disabled={isLoading}
@@ -263,7 +238,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                 type="button"
                 variant="outline"
                 onClick={() => setShowForgotPassword(false)}
-                className="flex-1 border-slate-600 text-white hover:bg-slate-700"
+                className="flex-1 border-[#d3deea] text-[#062f55] hover:bg-[#e8eef5]"
                 disabled={isLoading}
               >
                 Back
@@ -291,13 +266,13 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md bg-slate-800 border-slate-700">
+      <DialogContent className="sm:max-w-md border border-white/70 bg-white/90 text-[#062f55] shadow-2xl shadow-[#062f55]/20 backdrop-blur-2xl">
         <DialogHeader>
           <div className="flex items-center justify-center mb-4">
-            <img src="/images/vango-logo-new.svg" alt="VanGo Delivery" className="h-8" />
+            <img src="/trugovan-logo.png" alt="TruGoVan" className="h-16 w-auto" />
           </div>
-          <DialogTitle className="text-2xl font-bold text-center text-white">
-            {type === "login" ? "Login to VanGo" : "Join VanGo Delivery"}
+          <DialogTitle className="text-2xl font-bold text-center text-[#062f55]">
+            {type === "login" ? "Log in to TruGoVan" : "Join TruGoVan"}
           </DialogTitle>
         </DialogHeader>
 
@@ -313,7 +288,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
             <>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <Label htmlFor="firstName" className="text-white">
+                  <Label htmlFor="firstName" className="text-[#062f55]">
                     First Name
                   </Label>
                   <Input
@@ -321,14 +296,14 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                     type="text"
                     value={formData.firstName}
                     onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                    className="bg-slate-700 border-slate-600 text-white"
+                    className="bg-white/80 border-[#d3deea] text-[#062f55]"
                     placeholder="First name"
                     required
                     disabled={isLoading}
                   />
                 </div>
                 <div>
-                  <Label htmlFor="lastName" className="text-white">
+                  <Label htmlFor="lastName" className="text-[#062f55]">
                     Last Name
                   </Label>
                   <Input
@@ -336,7 +311,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                     type="text"
                     value={formData.lastName}
                     onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                    className="bg-slate-700 border-slate-600 text-white"
+                    className="bg-white/80 border-[#d3deea] text-[#062f55]"
                     placeholder="Last name"
                     required
                     disabled={isLoading}
@@ -345,7 +320,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
               </div>
 
               <div>
-                <Label htmlFor="phone" className="text-white">
+                <Label htmlFor="phone" className="text-[#062f55]">
                   Phone Number
                 </Label>
                 <Input
@@ -353,7 +328,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="bg-slate-700 border-slate-600 text-white"
+                  className="bg-white/80 border-[#d3deea] text-[#062f55]"
                   placeholder="+27 123 456 789"
                   required
                   disabled={isLoading}
@@ -363,7 +338,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
           )}
 
           <div>
-            <Label htmlFor="email" className="text-white">
+            <Label htmlFor="email" className="text-[#062f55]">
               Email
             </Label>
             <Input
@@ -374,7 +349,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                 setFormData({ ...formData, email: e.target.value })
                 setError(null)
               }}
-              className="bg-slate-700 border-slate-600 text-white"
+              className="bg-white/80 border-[#d3deea] text-[#062f55]"
               placeholder="your.email@example.com"
               required
               disabled={isLoading}
@@ -382,7 +357,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
           </div>
 
           <div>
-            <Label htmlFor="password" className="text-white">
+            <Label htmlFor="password" className="text-[#062f55]">
               Password
             </Label>
             <div className="relative">
@@ -394,7 +369,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                   setFormData({ ...formData, password: e.target.value })
                   setError(null)
                 }}
-                className="bg-slate-700 border-slate-600 text-white pr-10"
+                className="bg-white/80 border-[#d3deea] text-[#062f55] pr-10"
                 placeholder={type === "login" ? "Your password" : "Create a secure password (min 8 characters)"}
                 required
                 minLength={type === "register" ? 8 : 6}
@@ -403,7 +378,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-300"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#425a70]"
                 disabled={isLoading}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -448,7 +423,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
 
           {type === "register" && (
             <div>
-              <Label htmlFor="userType" className="text-white">
+              <Label htmlFor="userType" className="text-[#062f55]">
                 I want to:
               </Label>
               <Select
@@ -456,7 +431,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                 onValueChange={(value) => setFormData({ ...formData, userType: value })}
                 disabled={isLoading}
               >
-                <SelectTrigger className="bg-slate-700 border-slate-600 text-white">
+                <SelectTrigger className="bg-white/80 border-[#d3deea] text-[#062f55]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-slate-700 border-slate-600">
@@ -494,7 +469,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
               <span className="w-full border-t border-slate-600" />
             </div>
             <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-slate-800 px-2 text-gray-400">Or register with</span>
+              <span className="bg-white px-2 text-[#425a70]">Or register with</span>
             </div>
           </div>
         )}
@@ -512,7 +487,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
           </Button>
         )}
 
-        <p className="text-center text-sm text-gray-300">
+        <p className="text-center text-sm text-[#425a70]">
           {type === "login" ? "Don't have an account? " : "Already have an account? "}
           <button
             onClick={type === "login" ? onSwitchToRegister : onSwitchToLogin}

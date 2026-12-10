@@ -17,10 +17,8 @@ export function HomeStart({ onAuthenticated }: HomeStartProps) {
       className="min-h-screen flex flex-col items-center justify-center text-center p-6 max-w-md mx-auto"
       data-tour="home-section"
     >
-      <div className="text-6xl font-black bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent mb-4 animate-fade-in">
-        VANGO
-      </div>
-      <p className="text-gray-300 mb-8 animate-fade-in-delay">Premium Hardware Material Delivery</p>
+      <img src="/trugovan-logo.png" alt="TruGoVan" className="mb-4 h-auto w-64 max-w-full animate-fade-in" />
+      <p className="mb-8 text-foreground animate-fade-in-delay">Reliable local deliveries, made simple.</p>
 
       <div className="flex flex-col gap-4 w-full max-w-xs">
         <Button
@@ -50,7 +48,7 @@ export function HomeStart({ onAuthenticated }: HomeStartProps) {
         </div>
 
         <a
-          href="https://wa.me/27746297208?text=Hi%20VanGo!%20I%20would%20like%20to%20register%20for%20an%20account%20as%20a%20Customer.%20My%20Email%20address%20is:"
+          href="https://wa.me/27746297208?text=Hi%20TruGoVan!%20I%20would%20like%20to%20register%20for%20an%20account%20as%20a%20Customer.%20My%20Email%20address%20is:"
           className="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2"
         >
           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

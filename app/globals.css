@@ -9,20 +9,20 @@
   --font-mono: "JetBrains Mono", "Courier New", monospace;
 
   /* Fixed color system to use actual color values instead of circular references */
-  --color-background: oklch(0.145 0 0);
-  --color-foreground: oklch(0.985 0 0);
-  --color-card: oklch(0.205 0 0);
-  --color-card-foreground: oklch(0.985 0 0);
-  --color-popover: oklch(0.205 0 0);
-  --color-popover-foreground: oklch(0.985 0 0);
-  --color-primary: oklch(0.646 0.222 41.116);
-  --color-primary-foreground: oklch(0.985 0 0);
-  --color-secondary: oklch(0.269 0 0);
-  --color-secondary-foreground: oklch(0.985 0 0);
-  --color-muted: oklch(0.269 0 0);
-  --color-muted-foreground: oklch(0.708 0 0);
-  --color-accent: oklch(0.269 0 0);
-  --color-accent-foreground: oklch(0.985 0 0);
+  --color-background: #f5f8fc;
+  --color-foreground: #062f55;
+  --color-card: #ffffff;
+  --color-card-foreground: #062f55;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #062f55;
+  --color-primary: #ff5b00;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #062f55;
+  --color-secondary-foreground: #ffffff;
+  --color-muted: #e8eef5;
+  --color-muted-foreground: #425a70;
+  --color-accent: #e8eef5;
+  --color-accent-foreground: #062f55;
   --color-destructive: oklch(0.577 0.245 27.325);
   --color-destructive-foreground: oklch(0.985 0 0);
   --color-border: oklch(0.269 0 0);
@@ -60,25 +60,25 @@
 }
 
 :root {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
+  --background: #f5f8fc;
+  --foreground: #062f55;
+  --card: #ffffff;
+  --card-foreground: #062f55;
+  --popover: #ffffff;
+  --popover-foreground: #062f55;
   /* Updated primary color to Vango orange */
   --primary: oklch(0.646 0.222 41.116); /* Vango Orange */
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --secondary: #062f55;
+  --secondary-foreground: #ffffff;
+  --muted: #e8eef5;
+  --muted-foreground: #425a70;
+  --accent: #e8eef5;
+  --accent-foreground: #062f55;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
+  --border: #d3deea;
+  --input: #d3deea;
   --ring: oklch(0.646 0.222 41.116); /* Vango Orange */
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -97,24 +97,24 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
+  --background: #f5f8fc;
+  --foreground: #062f55;
+  --card: #ffffff;
+  --card-foreground: #062f55;
+  --popover: #ffffff;
+  --popover-foreground: #062f55;
   --primary: oklch(0.646 0.222 41.116); /* Vango Orange */
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --secondary: #062f55;
+  --secondary-foreground: #ffffff;
+  --muted: #e8eef5;
+  --muted-foreground: #425a70;
+  --accent: #e8eef5;
+  --accent-foreground: #062f55;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
+  --border: #d3deea;
+  --input: #d3deea;
   --ring: oklch(0.646 0.222 41.116); /* Vango Orange */
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -372,8 +372,6 @@
   }
   body {
     @apply bg-background text-foreground;
-    /* Added Vango-specific background gradient */
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
     min-height: 100vh;
   }
 }

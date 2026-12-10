@@ -112,7 +112,7 @@ export function SideMenu({ isOpen, onClose, currentSection, onNavigate, user, on
       {!user && (
         <div className="p-4 border-b border-white/10">
           <div className="bg-orange-500/10 border border-orange-500/20 rounded-lg p-4">
-            <p className="text-white font-semibold mb-2">Welcome to VanGo</p>
+            <p className="text-white font-semibold mb-2">Welcome to TruGoVan</p>
             <p className="text-sm text-gray-300 mb-3">
               Sign in to access all features and start delivering or requesting deliveries.
             </p>

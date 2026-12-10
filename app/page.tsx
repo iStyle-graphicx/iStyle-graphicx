@@ -116,7 +116,7 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800">
+    <div className="min-h-screen bg-background text-foreground">
       {!isAuthenticated ? <HomeStart onAuthenticated={handleAuthenticated} /> : <MainApp onLogout={() => {}} />}
 
       {showFeatureTour && (

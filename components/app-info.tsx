@@ -5,7 +5,7 @@ import { Info, Building2, Calendar, Globe } from "lucide-react"
 
 export function AppInfo() {
   const appInfo = {
-    name: "VanGo Delivery",
+    name: "TruGoVan",
     version: "v1.1.0",
     company: "VanGo Delivery (PTY) Ltd.",
     year: "2025",

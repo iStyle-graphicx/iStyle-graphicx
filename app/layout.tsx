@@ -21,28 +21,28 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "VanGo - Premium Hardware Material Delivery",
+  title: "TruGoVan - Reliable Local Deliveries",
   description:
-    "VanGo connects you with reliable drivers for seamless transportation of your hardware materials. From cement to metal sheets, we've got your delivery needs covered.",
-  generator: "VanGo Delivery App v1.1.0",
-  keywords: "VanGo, delivery, hardware materials, transportation, South Africa, Pretoria, drivers, logistics",
-  authors: [{ name: "VanGo Delivery (PTY) Ltd." }],
-  creator: "VanGo Delivery (PTY) Ltd.",
-  publisher: "VanGo Delivery (PTY) Ltd.",
+    "TruGoVan connects customers with reliable local drivers for convenient parcel and hardware deliveries across South Africa.",
+  generator: "TruGoVan Delivery App",
+  keywords: "TruGoVan, delivery, hardware materials, transportation, South Africa, Pretoria, drivers, logistics",
+  authors: [{ name: "TruGoVan" }],
+  creator: "TruGoVan",
+  publisher: "TruGoVan",
   robots: "index, follow",
   openGraph: {
-    title: "VanGo - Premium Hardware Material Delivery",
+    title: "TruGoVan - Reliable Local Deliveries",
     description: "Reliable drivers for seamless transportation of your hardware materials",
     type: "website",
     locale: "en_ZA",
-    siteName: "VanGo",
+    siteName: "TruGoVan",
   },
   twitter: {
     card: "summary_large_image",
-    title: "VanGo - Premium Hardware Material Delivery",
+    title: "TruGoVan - Reliable Local Deliveries",
     description: "Reliable drivers for seamless transportation of your hardware materials",
   },
-  applicationName: "VanGo Delivery",
+  applicationName: "TruGoVan",
   category: "business",
   classification: "Delivery & Logistics",
   other: {
@@ -60,19 +60,19 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} antialiased dark`}>
       <head>
-        <link rel="icon" type="image/jpeg" href="/vango-logo.jpg" />
-        <link rel="apple-touch-icon" href="/vango-logo.jpg" />
+        <link rel="icon" type="image/png" href="/trugovan-logo.png" />
+        <link rel="apple-touch-icon" href="/trugovan-logo.png" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#f97316" />
-        <meta name="msapplication-TileColor" content="#f97316" />
-        <meta name="application-name" content="VanGo Delivery" />
-        <meta name="apple-mobile-web-app-title" content="VanGo" />
+        <meta name="theme-color" content="#062f55" />
+        <meta name="msapplication-TileColor" content="#062f55" />
+        <meta name="application-name" content="TruGoVan" />
+        <meta name="apple-mobile-web-app-title" content="TruGoVan" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="format-detection" content="telephone=no" />
 
-        <link rel="preload" href="/vango-logo.jpg" as="image" />
+        <link rel="preload" href="/trugovan-logo.png" as="image" />
 
         {/* DNS prefetch for external resources */}
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />

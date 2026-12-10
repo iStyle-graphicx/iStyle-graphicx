@@ -339,7 +339,7 @@ export function MainApp({ onLogout }: MainAppProps) {
   }
 
   if (isLoading) {
-    return <SectionLoading message="Initializing VanGo..." />
+    return <SectionLoading message="Initializing TruGoVan..." />
   }
 
   return (
