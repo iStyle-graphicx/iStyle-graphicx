@@ -1,4 +1,5 @@
-import { withSupabase } from "@supabase/server"
+import { createClient as createSupabaseClient } from "@supabase/supabase-js"
+import { NextResponse } from "next/server"
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -6,40 +7,38 @@ function authErrorResponse(message: string) {
   const normalized = message.toLowerCase()
 
   if (normalized.includes("invalid login credentials")) {
-    return Response.json({ error: "Invalid email or password." }, { status: 401 })
+    return NextResponse.json({ error: "Invalid email or password." }, { status: 401 })
   }
   if (normalized.includes("email not confirmed")) {
-    return Response.json({ error: "Please verify your email address before logging in." }, { status: 403 })
+    return NextResponse.json({ error: "Please verify your email address before logging in." }, { status: 403 })
   }
   if (normalized.includes("password should be at least") || normalized.includes("weak_password")) {
-    return Response.json({ error: "Choose a stronger password with at least 8 characters." }, { status: 400 })
+    return NextResponse.json({ error: "Choose a stronger password with at least 8 characters." }, { status: 400 })
   }
   if (normalized.includes("unable to validate email") || normalized.includes("email_address_invalid")) {
-    return Response.json({ error: "Enter a valid email address." }, { status: 400 })
+    return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 })
   }
   if (normalized.includes("rate limit") || normalized.includes("too many requests")) {
-    return Response.json({ error: "Too many attempts. Please wait a moment and try again." }, { status: 429 })
+    return NextResponse.json({ error: "Too many attempts. Please wait a moment and try again." }, { status: 429 })
   }
   if (normalized.includes("already registered") || normalized.includes("user already registered")) {
-    return Response.json({ error: "Unable to create an account with those details." }, { status: 400 })
+    return NextResponse.json({ error: "Unable to create an account with those details." }, { status: 400 })
   }
 
   console.error("Supabase auth request failed:", message)
-  return Response.json({ error: "Authentication is temporarily unavailable. Please try again." }, { status: 502 })
+  return NextResponse.json({ error: "Authentication is temporarily unavailable. Please try again." }, { status: 502 })
 }
 
-export const POST = withSupabase(
-  { auth: "publishable", cors: "disabled", errors: { detailed: false } },
-  async (request, { supabase }) => {
+export async function POST(request: Request) {
     let body: unknown
     try {
       body = await request.json()
     } catch {
-      return Response.json({ error: "Invalid request body." }, { status: 400 })
+      return NextResponse.json({ error: "Invalid request body." }, { status: 400 })
     }
 
     if (!body || typeof body !== "object") {
-      return Response.json({ error: "Invalid request body." }, { status: 400 })
+      return NextResponse.json({ error: "Invalid request body." }, { status: 400 })
     }
 
     const input = body as Record<string, unknown>
@@ -48,22 +47,33 @@ export const POST = withSupabase(
     const password = typeof input.password === "string" ? input.password : ""
 
     if (action !== "login" && action !== "register") {
-      return Response.json({ error: "Unsupported authentication action." }, { status: 400 })
+      return NextResponse.json({ error: "Unsupported authentication action." }, { status: 400 })
     }
     if (!EMAIL_PATTERN.test(email) || email.length > 254) {
-      return Response.json({ error: "Enter a valid email address." }, { status: 400 })
+      return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 })
     }
     if (password.length < (action === "register" ? 8 : 1) || password.length > 128) {
-      return Response.json(
+      return NextResponse.json(
         { error: action === "register" ? "Password must be at least 8 characters long." : "Enter your password." },
         { status: 400 },
       )
     }
 
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+    if (!supabaseUrl || !supabaseKey) {
+      return NextResponse.json({ error: "Authentication is temporarily unavailable. Please try again." }, { status: 503 })
+    }
+
+    const supabase = createSupabaseClient(supabaseUrl, supabaseKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    })
+
     if (action === "login") {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) return authErrorResponse(error.message)
-      return Response.json({ session: data.session, user: data.user })
+      return NextResponse.json({ session: data.session, user: data.user })
     }
 
     const firstName = typeof input.firstName === "string" ? input.firstName.trim().slice(0, 80) : ""
@@ -72,7 +82,7 @@ export const POST = withSupabase(
     const userType = input.userType === "driver" ? "driver" : "customer"
 
     if (!firstName || !lastName || !phone) {
-      return Response.json({ error: "First name, last name, and phone number are required." }, { status: 400 })
+      return NextResponse.json({ error: "First name, last name, and phone number are required." }, { status: 400 })
     }
 
     const emailRedirectTo =
@@ -92,6 +102,5 @@ export const POST = withSupabase(
     })
 
     if (error) return authErrorResponse(error.message)
-    return Response.json({ session: data.session, user: data.user, requiresEmailConfirmation: !data.session })
-  },
-)
+    return NextResponse.json({ session: data.session, user: data.user, requiresEmailConfirmation: !data.session })
+}

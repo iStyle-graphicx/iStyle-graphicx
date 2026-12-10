@@ -126,10 +126,13 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
           userType: formData.userType,
         }),
       })
-      const result = await response.json()
+      const result = await response.json().catch(() => null)
 
       if (!response.ok) {
-        const errorMessage = typeof result.error === "string" ? result.error : "Authentication is temporarily unavailable."
+        const errorMessage =
+          typeof result?.error === "string"
+            ? result.error
+            : "Authentication is temporarily unavailable. Please try again."
         setError(errorMessage)
         toast({
           title: type === "login" ? "Login failed" : "Registration failed",
@@ -450,7 +453,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
           <Button
             type="submit"
             className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3"
-            disabled={isLoading || (type === "register" && passwordStrength && passwordStrength.strength < 2)}
+            disabled={isLoading || (type === "register" && Boolean(passwordStrength && passwordStrength.strength < 2))}
           >
             {isLoading ? (
               <>
