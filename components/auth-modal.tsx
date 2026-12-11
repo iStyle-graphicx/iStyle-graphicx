@@ -114,7 +114,6 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
         },
         body: JSON.stringify({
           action: type === "login" ? "login" : "register",
@@ -187,7 +186,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
   if (showWhatsAppRegistration) {
     return (
       <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-md border border-white/70 bg-white/90 text-[#062f55] shadow-2xl shadow-[#062f55]/20 backdrop-blur-2xl">
+        <DialogContent className="max-h-[90dvh] overflow-y-auto border border-white/55 bg-white/65 text-[#062f55] shadow-2xl shadow-[#062f55]/30 backdrop-blur-2xl supports-[backdrop-filter]:bg-white/55 sm:max-w-md">
           <WhatsAppOTPRegistration
             onSuccess={() => {
               onSuccess()
@@ -203,7 +202,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
   if (showForgotPassword) {
     return (
       <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-md border border-white/70 bg-white/90 text-[#062f55] shadow-2xl shadow-[#062f55]/20 backdrop-blur-2xl">
+        <DialogContent className="max-h-[90dvh] overflow-y-auto border border-white/55 bg-white/65 text-[#062f55] shadow-2xl shadow-[#062f55]/30 backdrop-blur-2xl supports-[backdrop-filter]:bg-white/55 sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold text-center text-[#062f55]">Reset Password</DialogTitle>
           </DialogHeader>
@@ -229,7 +228,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                 type="email"
                 value={resetEmail}
                 onChange={(e) => setResetEmail(e.target.value)}
-                className="bg-white/80 border-[#d3deea] text-[#062f55]"
+                className="border-white/80 bg-white/55 text-[#062f55] shadow-sm backdrop-blur-md placeholder:text-[#425a70]/65 focus-visible:ring-[#ff5b00]"
                 placeholder="your.email@example.com"
                 required
                 disabled={isLoading}
@@ -269,7 +268,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md border border-white/70 bg-white/90 text-[#062f55] shadow-2xl shadow-[#062f55]/20 backdrop-blur-2xl">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto border border-white/55 bg-white/65 text-[#062f55] shadow-2xl shadow-[#062f55]/30 backdrop-blur-2xl supports-[backdrop-filter]:bg-white/55 sm:max-w-md">
         <DialogHeader>
           <div className="flex items-center justify-center mb-4">
             <img src="/trugovan-logo.png" alt="TruGoVan" className="h-16 w-auto" />
@@ -299,7 +298,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                     type="text"
                     value={formData.firstName}
                     onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                    className="bg-white/80 border-[#d3deea] text-[#062f55]"
+                    className="border-white/80 bg-white/55 text-[#062f55] shadow-sm backdrop-blur-md placeholder:text-[#425a70]/65 focus-visible:ring-[#ff5b00]"
                     placeholder="First name"
                     required
                     disabled={isLoading}
@@ -314,7 +313,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                     type="text"
                     value={formData.lastName}
                     onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                    className="bg-white/80 border-[#d3deea] text-[#062f55]"
+                    className="border-white/80 bg-white/55 text-[#062f55] shadow-sm backdrop-blur-md placeholder:text-[#425a70]/65 focus-visible:ring-[#ff5b00]"
                     placeholder="Last name"
                     required
                     disabled={isLoading}
@@ -331,7 +330,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="bg-white/80 border-[#d3deea] text-[#062f55]"
+                  className="border-white/80 bg-white/55 text-[#062f55] shadow-sm backdrop-blur-md placeholder:text-[#425a70]/65 focus-visible:ring-[#ff5b00]"
                   placeholder="+27 123 456 789"
                   required
                   disabled={isLoading}
@@ -352,7 +351,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                 setFormData({ ...formData, email: e.target.value })
                 setError(null)
               }}
-              className="bg-white/80 border-[#d3deea] text-[#062f55]"
+              className="border-white/80 bg-white/55 text-[#062f55] shadow-sm backdrop-blur-md placeholder:text-[#425a70]/65 focus-visible:ring-[#ff5b00]"
               placeholder="your.email@example.com"
               required
               disabled={isLoading}
@@ -381,7 +380,8 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#425a70]"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#425a70] hover:text-[#062f55]"
                 disabled={isLoading}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -406,7 +406,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                   </div>
                   <span className={`text-xs ${passwordStrength.color}`}>{passwordStrength.label}</span>
                 </div>
-                <p className="text-xs text-gray-400 mt-1">
+                <p className="text-xs text-[#425a70] mt-1">
                   Use 8+ characters with uppercase, numbers, and symbols for a strong password
                 </p>
               </div>
@@ -434,15 +434,15 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
                 onValueChange={(value) => setFormData({ ...formData, userType: value })}
                 disabled={isLoading}
               >
-                <SelectTrigger className="bg-white/80 border-[#d3deea] text-[#062f55]">
+                <SelectTrigger id="userType" className="border-white/80 bg-white/55 text-[#062f55] shadow-sm backdrop-blur-md placeholder:text-[#425a70]/65 focus-visible:ring-[#ff5b00]">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-slate-700 border-slate-600">
+                <SelectContent className="border-white/70 bg-white/95 text-[#062f55] shadow-xl backdrop-blur-2xl">
                   <SelectItem value="customer">Request deliveries (Customer)</SelectItem>
                   <SelectItem value="driver">Deliver packages (Driver)</SelectItem>
                 </SelectContent>
               </Select>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-[#425a70] mt-1">
                 {formData.userType === "customer"
                   ? "Order deliveries and track your packages"
                   : "Join our driver network and earn money"}
@@ -482,7 +482,7 @@ export function AuthModal({ type, isOpen, onClose, onSuccess, onSwitchToRegister
             type="button"
             variant="outline"
             onClick={() => setShowWhatsAppRegistration(true)}
-            className="w-full border-slate-600 text-white hover:bg-slate-700"
+            className="w-full border-[#062f55]/20 bg-white/35 text-[#062f55] hover:bg-white/70"
             disabled={isLoading}
           >
             <MessageSquare className="w-4 h-4 mr-2 text-green-500" />
