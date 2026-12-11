@@ -58,7 +58,7 @@ interface DriverStats {
 }
 
 export function ProfileSection({ onNavigate }: ProfileSectionProps) {
-  const { user, signOut } = useAuth()
+  const { user, logout } = useAuth()
   const { toast } = useToast()
   const [isEditing, setIsEditing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -232,7 +232,7 @@ export function ProfileSection({ onNavigate }: ProfileSectionProps) {
 
   const handleLogout = async () => {
     try {
-      await signOut()
+      await logout()
       toast({
         title: "Logged out",
         description: "You have been logged out successfully",

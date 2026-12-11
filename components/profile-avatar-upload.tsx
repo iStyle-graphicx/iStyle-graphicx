@@ -24,7 +24,7 @@ export function ProfileAvatarUpload({
   editable = true,
 }: ProfileAvatarUploadProps) {
   const [isUploading, setIsUploading] = useState(false)
-  const [previewUrl, setPreviewUrl] = useState<string | null>(currentAvatarUrl)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(currentAvatarUrl ?? null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const { toast } = useToast()
   const supabase = createClient()
@@ -123,7 +123,7 @@ export function ProfileAvatarUpload({
         variant: "destructive",
       })
       // Reset preview on error
-      setPreviewUrl(currentAvatarUrl)
+      setPreviewUrl(currentAvatarUrl ?? null)
     } finally {
       setIsUploading(false)
     }

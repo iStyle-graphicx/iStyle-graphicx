@@ -4,8 +4,6 @@ import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
-import { Calendar } from "@/components/ui/calendar"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { CalendarIcon, Clock } from "lucide-react"
 import { format } from "date-fns"
@@ -96,26 +94,14 @@ export function DeliveryScheduler({ onScheduled, deliveryData }: DeliverySchedul
       <CardContent className="space-y-4">
         <div className="space-y-2">
           <Label className="text-gray-300">Select Date</Label>
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button
-                variant="outline"
-                className="w-full justify-start text-left font-normal border-white/20 text-white hover:bg-white/10 bg-transparent"
-              >
-                <CalendarIcon className="mr-2 h-4 w-4" />
-                {date ? format(date, "PPP") : <span>Pick a date</span>}
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0 bg-slate-900 border-slate-700">
-              <Calendar
-                mode="single"
-                selected={date}
-                onSelect={setDate}
-                disabled={(date) => date < new Date()}
-                initialFocus
-              />
-            </PopoverContent>
-          </Popover>
+          <input
+            aria-label="Select delivery date"
+            type="date"
+            value={date ? format(date, "yyyy-MM-dd") : ""}
+            min={format(new Date(), "yyyy-MM-dd")}
+            onChange={(event) => setDate(event.target.value ? new Date(`${event.target.value}T00:00:00`) : undefined)}
+            className="w-full rounded-md border border-white/20 bg-slate-700 px-3 py-2 text-white"
+          />
         </div>
 
         <div className="space-y-2">

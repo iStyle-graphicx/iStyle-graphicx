@@ -51,6 +51,7 @@ class RealtimeTrackingService {
       .subscribe()
 
     this.channels.set(channelName, channel)
+    return channel
   }
 
   // Subscribe to driver location updates
@@ -80,6 +81,7 @@ class RealtimeTrackingService {
       .subscribe()
 
     this.channels.set(channelName, channel)
+    return channel
   }
 
   // Update driver location (for drivers)

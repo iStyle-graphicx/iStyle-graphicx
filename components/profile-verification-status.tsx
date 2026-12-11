@@ -268,7 +268,7 @@ export function ProfileVerificationStatus({ userId, userType }: ProfileVerificat
                 <IconComponent className="w-4 h-4 text-gray-400" />
                 <div>
                   <p className="text-white font-medium text-sm">{verification.label}</p>
-                  {getVerificationBadge(isVerified)}
+                  {getVerificationBadge(Boolean(isVerified))}
                 </div>
               </div>
               {!isVerified && (

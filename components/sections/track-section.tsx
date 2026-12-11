@@ -18,7 +18,7 @@ interface TrackSectionProps {
 interface Delivery {
   id: string
   tracking_code: string
-  status: "pending" | "accepted" | "picked_up" | "in_transit" | "delivered" | "cancelled"
+  status: "pending" | "accepted" | "picked_up" | "in_transit" | "delivered" | "cancelled" | "rated"
   created_at: string
   pickup_address: string
   delivery_address: string
@@ -90,9 +90,9 @@ export function TrackSection({ user }: TrackSectionProps) {
 
     // Cleanup subscriptions on unmount or when delivery changes
     return () => {
-      statusSubscription.unsubscribe()
-      if (driverLocationSubscription) {
-        driverLocationSubscription.unsubscribe()
+      realtimeTracking.unsubscribeFromDelivery(trackedDelivery.id)
+      if (trackedDelivery.driver_id) {
+        realtimeTracking.unsubscribeFromDriverLocation(trackedDelivery.driver_id)
       }
     }
   }, [trackedDelivery])
@@ -212,18 +212,22 @@ export function TrackSection({ user }: TrackSectionProps) {
     trackedDelivery && trackedDelivery.pickup_lat && trackedDelivery.pickup_lng
       ? [
           {
+            id: `${trackedDelivery.id}-pickup`,
             lat: trackedDelivery.pickup_lat,
             lng: trackedDelivery.pickup_lng,
             address: trackedDelivery.pickup_address,
             type: "pickup" as const,
+            zone: "central" as const,
           },
           ...(trackedDelivery.delivery_lat && trackedDelivery.delivery_lng
             ? [
                 {
+                  id: `${trackedDelivery.id}-delivery`,
                   lat: trackedDelivery.delivery_lat,
                   lng: trackedDelivery.delivery_lng,
                   address: trackedDelivery.delivery_address,
-                  type: "delivery" as const,
+                  type: "dropoff" as const,
+                  zone: "central" as const,
                 },
               ]
             : []),

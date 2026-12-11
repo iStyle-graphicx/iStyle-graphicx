@@ -223,11 +223,7 @@ export function MainApp({ onLogout }: MainAppProps) {
       case "profileSection":
         return (
           <ErrorBoundary>
-            <ProfileSection
-              user={currentUser}
-              onLogout={handleLogout}
-              onRefreshProfile={() => currentUser?.id && fetchUserProfile(currentUser.id)}
-            />
+            <ProfileSection onNavigate={setCurrentSection} />
           </ErrorBoundary>
         )
       case "trackDeliverySection":
@@ -251,7 +247,7 @@ export function MainApp({ onLogout }: MainAppProps) {
       case "driversSection":
         return (
           <ErrorBoundary>
-            <DriversSection user={currentUser} onRequestDriver={handleRequestDriver} />
+            <DriversSection />
           </ErrorBoundary>
         )
       case "servicesSection":
@@ -339,7 +335,7 @@ export function MainApp({ onLogout }: MainAppProps) {
   }
 
   if (isLoading) {
-    return <SectionLoading message="Initializing VanGo..." />
+    return <SectionLoading message="Initializing TruGoVan..." />
   }
 
   return (

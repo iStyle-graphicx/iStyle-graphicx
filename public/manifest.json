@@ -1,7 +1,7 @@
 {
-  "name": "VanGo Delivery - Premium Hardware Material Delivery",
-  "short_name": "VanGo",
-  "description": "Reliable drivers for seamless transportation of your hardware materials",
+  "name": "TruGoVan - Reliable Local Deliveries",
+  "short_name": "TruGoVan",
+  "description": "TruGoVan connects customers with reliable local drivers for deliveries.",
   "version": "1.1.0",
   "start_url": "/",
   "display": "standalone",
@@ -13,19 +13,19 @@
   "categories": ["business", "productivity", "utilities"],
   "icons": [
     {
-      "src": "/vango-logo.jpg",
+      "src": "/trugovan-logo.png",
       "sizes": "192x192",
       "type": "image/jpeg",
       "purpose": "any maskable"
     },
     {
-      "src": "/vango-logo.jpg",
+      "src": "/trugovan-logo.png",
       "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any maskable"
     },
     {
-      "src": "/vango-logo.jpg",
+      "src": "/trugovan-logo.png",
       "sizes": "180x180",
       "type": "image/jpeg",
       "purpose": "apple-touch-icon"
@@ -33,7 +33,7 @@
   ],
   "screenshots": [
     {
-      "src": "/vango-logo.jpg",
+      "src": "/trugovan-logo.png",
       "sizes": "1280x720",
       "type": "image/jpeg",
       "form_factor": "wide"
@@ -47,7 +47,7 @@
       "url": "/?action=request",
       "icons": [
         {
-          "src": "/vango-logo.jpg",
+          "src": "/trugovan-logo.png",
           "sizes": "96x96"
         }
       ]
@@ -59,7 +59,7 @@
       "url": "/?action=track",
       "icons": [
         {
-          "src": "/vango-logo.jpg",
+          "src": "/trugovan-logo.png",
           "sizes": "96x96"
         }
       ]

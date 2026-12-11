@@ -26,7 +26,7 @@ export function VangoLogo({ size = "md", variant = "full", className }: VangoLog
   if (variant === "icon") {
     return (
       <div className={cn("flex items-center justify-center", className)}>
-        <img src="/vango-logo.jpg" alt="VanGo" className={cn(sizeClasses[size], "w-auto object-contain")} />
+        <img src="/trugovan-logo.png" alt="TruGoVan" className={cn(sizeClasses[size], "w-auto object-contain")} />
       </div>
     )
   }
@@ -34,14 +34,14 @@ export function VangoLogo({ size = "md", variant = "full", className }: VangoLog
   if (variant === "text") {
     return (
       <span className={cn("font-bold text-orange-500", textSizeClasses[size], className)}>
-        Van<span className="text-orange-600">Go</span>
+        Tru<span className="text-orange-600">GoVan</span>
       </span>
     )
   }
 
   return (
     <div className={cn("flex items-center", className)}>
-      <img src="/vango-logo.jpg" alt="VanGo" className={cn(sizeClasses[size], "w-auto object-contain")} />
+      <img src="/trugovan-logo.png" alt="TruGoVan" className={cn(sizeClasses[size], "w-auto object-contain")} />
     </div>
   )
 }

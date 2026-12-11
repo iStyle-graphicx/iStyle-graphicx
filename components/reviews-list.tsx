@@ -59,7 +59,12 @@ export function ReviewsList({ driverId, limit }: ReviewsListProps) {
 
       if (error) throw error
 
-      setReviews(data || [])
+      setReviews(
+        (data || []).map((review) => ({
+          ...review,
+          customer: Array.isArray(review.customer) ? review.customer[0] : review.customer,
+        })),
+      )
     } catch (error) {
       console.error("[v0] Error fetching reviews:", error)
     } finally {
