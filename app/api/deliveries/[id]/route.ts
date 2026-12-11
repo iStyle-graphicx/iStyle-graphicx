@@ -3,7 +3,7 @@ import { type NextRequest, NextResponse } from "next/server"
 
 export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
 
     const { data: delivery, error } = await supabase
       .from("deliveries")
@@ -34,7 +34,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     const body = await request.json()
     const { status, driverId, rating, review } = body
 
-    const supabase = createClient()
+    const supabase = await createClient()
 
     const updateData: any = {
       updated_at: new Date().toISOString(),

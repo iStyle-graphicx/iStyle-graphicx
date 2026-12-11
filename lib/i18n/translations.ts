@@ -25,7 +25,7 @@ export const translations = {
     appSettings: "App Settings",
     language: "Language",
     theme: "Theme",
-    appVersion: "App Version",
+    appVersionLabel: "App Version",
     shareApp: "Share App",
 
     // Legal
@@ -66,7 +66,7 @@ export const translations = {
     appSettings: "App Instellings",
     language: "Taal",
     theme: "Tema",
-    appVersion: "App Weergawe",
+    appVersionLabel: "App Weergawe",
     shareApp: "Deel App",
 
     // Legal
@@ -107,7 +107,7 @@ export const translations = {
     appSettings: "Izilungiselelo Ze-app",
     language: "Ulimi",
     theme: "Itimu",
-    appVersion: "Inguqulo Ye-app",
+    appVersionLabel: "Inguqulo Ye-app",
     shareApp: "Yabelana Nge-app",
 
     // Legal
@@ -148,7 +148,7 @@ export const translations = {
     appSettings: "Ditlhophiso tsa App",
     language: "Puo",
     theme: "Setaele",
-    appVersion: "Mofuta wa App",
+    appVersionLabel: "Mofuta wa App",
     shareApp: "Arolelana App",
 
     // Legal

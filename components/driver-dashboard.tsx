@@ -423,9 +423,24 @@ export function DriverDashboard({ driverId }: { driverId: string }) {
         <CardContent>
           <div className="h-96">
             <InteractiveMap
-              center={[-25.7479, 28.2293]} // Pretoria coordinates
-              deliveries={[...activeJobs, ...availableJobs]}
-              showDriverLocation={true}
+              deliveries={[...activeJobs, ...availableJobs].flatMap((job) => [
+                {
+                  id: `${job.id}-pickup`,
+                  address: job.pickup_address,
+                  lat: job.pickup_lat,
+                  lng: job.pickup_lng,
+                  type: "pickup" as const,
+                  zone: "central" as const,
+                },
+                {
+                  id: `${job.id}-dropoff`,
+                  address: job.delivery_address,
+                  lat: job.delivery_lat,
+                  lng: job.delivery_lng,
+                  type: "dropoff" as const,
+                  zone: "central" as const,
+                },
+              ])}
             />
           </div>
         </CardContent>

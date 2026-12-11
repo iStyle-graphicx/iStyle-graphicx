@@ -47,7 +47,7 @@ function Button({
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
   }) {
-  const Comp = asChild ? Slot : "button"
+  const Comp: React.ElementType = asChild ? Slot : "button"
   const haptic = useHapticFeedback()
   const isMobile = useIsMobile()
 
